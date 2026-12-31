@@ -3,22 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عن مَدار | MADAR — رؤية مؤسسية</title>
+    <title>عن المنصة | مَدار — MADAR</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
-
-        :root {
-            --bg-base: #061321;
-            --bg-surface: rgba(15, 32, 50, 0.62);
-            --bg-elevated: rgba(18, 39, 61, 0.85);
-            --gold: #e6c677;
-            --gold-deep: #b58d22;
-            --border-gold: rgba(212, 175, 55, 0.34);
-            --text-main: #f1f5f9;
-            --text-muted: #cbd5e1;
-        }
 
         * {
             box-sizing: border-box;
@@ -27,19 +16,15 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            background-color: var(--bg-base);
+            background-color: #061321;
             background-image:
-                radial-gradient(circle at 85% 8%, rgba(212, 175, 55, 0.11) 0%, transparent 40%),
-                radial-gradient(circle at 12% 78%, rgba(212, 175, 55, 0.06) 0%, transparent 48%),
-                linear-gradient(180deg, #071728 0%, #061321 100%);
-            color: var(--text-main);
+                radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 20% 85%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 45%, rgba(15, 32, 50, 0.95) 0%, #061321 100%);
+            color: #ffffff;
             min-height: 100vh;
-            padding: 16px 14px 68px;
+            padding: 16px 14px 52px;
             overflow-x: hidden;
             position: relative;
         }
@@ -49,8 +34,8 @@
             position: fixed;
             inset: 0;
             background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
-            background-size: 42px 42px;
-            opacity: 0.22;
+            background-size: 40px 40px;
+            opacity: 0.28;
             pointer-events: none;
             z-index: 0;
         }
@@ -59,21 +44,21 @@
         .top-nav {
             position: sticky;
             top: 10px;
-            z-index: 30;
+            z-index: 20;
             width: 100%;
-            max-width: 1180px;
-            margin: 0 auto 28px;
-            padding: 10px 16px;
-            background: rgba(10, 22, 37, 0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-gold);
+            max-width: 1020px;
+            margin: 0 auto 26px;
+            padding: 10px 14px;
+            background: rgba(10, 22, 37, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+            gap: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
         .nav-brand {
@@ -81,9 +66,9 @@
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            color: var(--gold);
+            color: #e6c677;
             font-weight: 800;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             white-space: nowrap;
             flex-shrink: 0;
         }
@@ -104,7 +89,7 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-main);
+            color: #e2e8f0;
             font-size: 0.86rem;
             font-weight: 700;
             padding: 7px 14px;
@@ -116,32 +101,23 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--bg-base);
-            background: linear-gradient(135deg, #d4af37, var(--gold-deep));
+            color: #061321;
+            background: linear-gradient(135deg, #d4af37, #b58d22);
         }
 
-        .page-shell {
+        .about-wrapper {
             position: relative;
             z-index: 1;
-            max-width: 1180px;
+            max-width: 1020px;
             margin: 0 auto;
         }
 
-        /* واجهة تنفيذية (Hero) */
-        .hero-executive {
-            background: linear-gradient(145deg, rgba(20, 44, 70, 0.84), rgba(8, 20, 34, 0.92));
-            border: 1px solid rgba(230, 198, 119, 0.45);
-            border-radius: 24px;
-            padding: 44px 36px;
+        .about-header {
+            text-align: center;
             margin-bottom: 32px;
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
-            display: grid;
-            grid-template-columns: 1.45fr 0.85fr;
-            gap: 28px;
-            align-items: center;
         }
 
-        .eyebrow {
+        .brand-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -150,291 +126,192 @@
             background: rgba(212, 175, 55, 0.12);
             border: 1px solid rgba(212, 175, 55, 0.35);
             color: #f3dc9e;
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .hero-executive h1 {
-            font-size: clamp(2rem, 3.6vw, 3rem);
-            font-weight: 800;
-            color: var(--gold);
-            line-height: 1.25;
             margin-bottom: 12px;
         }
 
-        .hero-motto {
-            font-size: 1.22rem;
-            font-weight: 700;
+        .about-header h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #e6c677;
+            margin-bottom: 8px;
+            text-shadow: 0 0 22px rgba(230, 198, 119, 0.22);
+        }
+
+        .about-header .motto {
             color: #f3dc9e;
-            margin-bottom: 16px;
-        }
-
-        .hero-lead {
-            color: var(--text-muted);
-            font-size: 1.02rem;
-            line-height: 1.95;
-            max-width: 640px;
-        }
-
-        .hero-kpis {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .kpi-box {
-            background: rgba(6, 19, 33, 0.68);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 16px;
-            padding: 18px 16px;
-        }
-
-        .kpi-num {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--gold);
-            line-height: 1.2;
-        }
-
-        .kpi-label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        /* شريط انتقال سريع للأقسام */
-        .quick-jump {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 32px;
-        }
-
-        .quick-jump a {
-            text-decoration: none;
-            color: #e2e8f0;
-            background: rgba(15, 32, 50, 0.65);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            transition: all 0.2s ease;
         }
 
-        .quick-jump a:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            transform: translateY(-1px);
-        }
-
-        /* بنية التحرير المؤسسي + فهرس جانبي */
-        .editorial-layout {
-            display: grid;
-            grid-template-columns: 230px minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
-        }
-
-        .side-toc {
-            position: sticky;
-            top: 86px;
-            background: rgba(12, 26, 42, 0.72);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 18px;
-            padding: 18px 14px;
-        }
-
-        .side-toc-title {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--gold);
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .side-toc ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .side-toc a {
-            display: block;
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 7px 10px;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .side-toc a:hover {
-            color: var(--gold);
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        .editorial-main {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            min-width: 0;
-        }
-
-        .corp-section {
-            background: var(--bg-surface);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-gold);
+        .opening-card {
+            background: linear-gradient(145deg, rgba(20, 42, 66, 0.78), rgba(10, 22, 37, 0.85));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(230, 198, 119, 0.52);
             border-radius: 20px;
-            padding: 30px 28px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
-            scroll-margin-top: 90px;
+            padding: 28px 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.08);
         }
 
-        .section-head {
+        .opening-top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding-bottom: 16px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+            margin-bottom: 14px;
         }
 
-        .section-title-group {
+        .opening-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #e6c677;
+        }
+
+        .opening-lead {
+            color: #f3dc9e;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        .pillar-card {
+            background: rgba(15, 32, 50, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 18px;
+            padding: 26px 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: #e6c677;
+            box-shadow: 0 16px 34px rgba(212, 175, 55, 0.14);
+        }
+
+        .pillar-card.featured {
+            grid-column: 1 / -1;
+            border-color: rgba(230, 198, 119, 0.58);
+            background: linear-gradient(145deg, rgba(20, 42, 66, 0.72), rgba(11, 24, 39, 0.78));
+        }
+
+        .pillar-top {
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
-        .section-badge {
-            width: 46px;
-            height: 46px;
+        .pillar-icon {
+            width: 48px;
+            height: 48px;
             border-radius: 13px;
             background: rgba(212, 175, 55, 0.14);
             border: 1px solid rgba(212, 175, 55, 0.42);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold);
-            font-size: 1.2rem;
+            color: #e6c677;
+            font-size: 1.25rem;
             flex-shrink: 0;
         }
 
-        .section-title {
-            font-size: 1.3rem;
+        .pillar-title {
+            font-size: 1.18rem;
             font-weight: 800;
-            color: var(--gold);
+            color: #e6c677;
+            line-height: 1.35;
         }
 
-        .section-tag {
+        .pillar-subtitle {
+            display: inline-block;
             font-size: 0.84rem;
             font-weight: 700;
             color: #f3dc9e;
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 4px 12px;
             border-radius: 999px;
+            padding: 4px 12px;
+            align-self: flex-start;
+            max-width: 100%;
             overflow-wrap: anywhere;
         }
 
-        .two-col-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .body-copy {
-            color: var(--text-main);
-            font-size: 0.99rem;
-            line-height: 2;
+        .pillar-text {
+            color: #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 1.98;
             overflow-wrap: anywhere;
         }
 
-        .body-copy + .body-copy {
-            margin-top: 10px;
+        .pillar-text + .pillar-text {
+            margin-top: 6px;
         }
 
-        .goals-matrix {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .goal-tile {
-            background: rgba(6, 19, 33, 0.58);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 15px;
-            padding: 18px 16px;
-        }
-
-        .goal-index {
-            font-size: 0.8rem;
+        .tagline-highlight {
+            margin-top: 6px;
+            color: #e6c677;
+            font-size: 1.1rem;
             font-weight: 800;
-            color: var(--gold);
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
         }
 
-        .goal-tile h3 {
-            font-size: 1.04rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .goal-tile p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .domains-strip {
+        .goals-list {
+            list-style: none;
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        .domain-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 14px;
-            border-radius: 11px;
-            background: rgba(212, 175, 55, 0.11);
-            border: 1px solid rgba(212, 175, 55, 0.34);
-            color: #f3dc9e;
-            font-size: 0.88rem;
-            font-weight: 700;
+        .goals-list li {
+            color: #e2e8f0;
+            font-size: 0.96rem;
+            line-height: 1.85;
+            padding-right: 18px;
+            position: relative;
         }
 
-        .executive-closing {
-            background: linear-gradient(145deg, rgba(22, 47, 75, 0.86), rgba(9, 21, 36, 0.94));
-            border: 1px solid rgba(230, 198, 119, 0.58);
+        .goals-list li::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e6c677;
+            box-shadow: 0 0 8px rgba(230, 198, 119, 0.5);
         }
 
-        .closing-motto {
-            margin-top: 14px;
-            font-size: 1.18rem;
-            font-weight: 800;
-            color: var(--gold);
+        .goals-list strong {
+            color: #e6c677;
         }
 
-        /* شريط الإجراءات السفلي */
         .actions-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
             justify-content: space-between;
             align-items: center;
-            margin-top: 32px;
+            margin-top: 30px;
         }
 
         .actions-secondary {
@@ -449,7 +326,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 22px;
+            padding: 11px 20px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 700;
@@ -458,8 +335,8 @@
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, #d4af37, var(--gold-deep));
-            color: var(--bg-base);
+            background: linear-gradient(135deg, #d4af37, #b58d22);
+            color: #061321;
         }
 
         .btn-gold:hover {
@@ -468,8 +345,8 @@
         }
 
         .btn-outline {
-            background: rgba(15, 32, 50, 0.6);
-            color: var(--gold);
+            background: rgba(15, 32, 50, 0.55);
+            color: #e6c677;
             border: 1px solid rgba(212, 175, 55, 0.45);
         }
 
@@ -478,25 +355,10 @@
             transform: translateY(-2px);
         }
 
-        @media (max-width: 980px) {
-            .hero-executive {
-                grid-template-columns: 1fr;
-                padding: 32px 24px;
-            }
-
-            .editorial-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .side-toc {
-                display: none;
-            }
-        }
-
         /* شاشات الجوال المتوسطة والصغيرة: 4 تبويبات متساوية تملأ السطر بالكامل */
         @media (max-width: 640px) {
             body {
-                padding: 12px 12px 52px;
+                padding: 12px 12px 44px;
             }
 
             .top-nav {
@@ -527,25 +389,33 @@
                 width: 100%;
             }
 
-            .hero-executive {
-                padding: 24px 18px;
-                border-radius: 18px;
-                gap: 20px;
+            .about-header h1 {
+                font-size: 1.85rem;
             }
 
-            .hero-kpis,
-            .two-col-grid,
-            .goals-matrix {
+            .about-header .motto {
+                font-size: 1rem;
+            }
+
+            .pillars-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
 
-            .corp-section {
-                padding: 22px 18px;
+            .pillar-card,
+            .opening-card {
+                padding: 20px 16px;
                 border-radius: 16px;
             }
 
-            .section-title {
-                font-size: 1.12rem;
+            .pillar-title {
+                font-size: 1.06rem;
+            }
+
+            .pillar-text,
+            .goals-list li {
+                font-size: 0.94rem;
+                line-height: 1.85;
             }
 
             .actions-bar {
@@ -600,189 +470,118 @@
         </div>
     </nav>
 
-    <div class="page-shell">
-        <header class="hero-executive">
-            <div>
-                <div class="eyebrow"><i class="fa-solid fa-building-columns"></i> مَدار | MADAR — CORPORATE PROFILE</div>
-                <h1>حيث تلتقي استقامة الأرقام بتموّجات الروح</h1>
-                <p class="hero-motto">مَدار… ليستقيم المسار.</p>
-                <p class="hero-lead">
-                    في عالمٍ لا يكفّ عن الدوران، حيث تطغى جلبة الأرقام على همس الذات، وتضطرب بوصلة التوازن بين صعود السلالم المهنية وسكينة الروح؛ بزغت مَدار. نحن لا نمنحك خارطة طريق فحسب، بل نعيد صياغة علاقتك بالنجاح؛ ليغدو إنجازاً لا يستنزفك، وطموحاً لا يفقدك اتزانك، ومساراً تصنعه بوعي، وتمضي فيه بثقة واستدامة.
-                </p>
-            </div>
-            <div class="hero-kpis" aria-label="مؤشرات الهوية">
-                <div class="kpi-box">
-                    <div class="kpi-num">7</div>
-                    <div class="kpi-label">ركائز مؤسسية متكاملة</div>
-                </div>
-                <div class="kpi-box">
-                    <div class="kpi-num">5</div>
-                    <div class="kpi-label">مجالات تخصصية مترابطة</div>
-                </div>
-                <div class="kpi-box">
-                    <div class="kpi-num">4</div>
-                    <div class="kpi-label">ثوابت استراتيجية للأثر</div>
-                </div>
-                <div class="kpi-box">
-                    <div class="kpi-num">1</div>
-                    <div class="kpi-label">وجهة واحدة للاتزان والنمو</div>
-                </div>
-            </div>
+    <div class="about-wrapper">
+        <header class="about-header">
+            <div class="brand-pill"><i class="fa-solid fa-orbit"></i> مَدار | MADAR</div>
+            <h1>عن مَدار</h1>
+            <p class="motto">مَدار… ليستقيم المسار.</p>
         </header>
 
-        <div class="quick-jump" aria-label="انتقال سريع إلى الأقسام">
-            <a href="#vision-mission">الرؤية والرسالة</a>
-            <a href="#goals">الأهداف</a>
-            <a href="#aspirations-values">التطلعات والقيم</a>
-            <a href="#domains">مداراتنا</a>
-            <a href="#why-madar">لماذا مَدار؟</a>
-        </div>
+        <section class="opening-card" aria-label="الافتتاحية">
+            <div class="opening-top">
+                <h2 class="opening-title"><i class="fa-solid fa-feather-pointed"></i> الافتتاحية</h2>
+                <span class="pillar-subtitle">The Opening · Where Ambition Finds Balance</span>
+            </div>
+            <p class="opening-lead">حيث تلتقي استقامة الأرقام بتموّجات الروح.</p>
+            <p class="pillar-text">
+                في عالمٍ لا يكفّ عن الدوران، حيث تطغى جلبة الأرقام على همس الذات، وتضطرب بوصلة التوازن بين صعود السلالم المهنية وسكينة الروح؛ بزغت مَدار.
+            </p>
+            <p class="pillar-text">
+                نحن لا نمنحك خارطة طريق فحسب، بل نعيد صياغة علاقتك بالنجاح؛ ليغدو إنجازاً لا يستنزفك، وطموحاً لا يفقدك اتزانك، ومساراً تصنعه بوعي، وتمضي فيه بثقة واستدامة.
+            </p>
+        </section>
 
-        <div class="editorial-layout">
-            <aside class="side-toc" aria-label="فهرس الصفحة">
-                <div class="side-toc-title">محتويات الملف المؤسسي</div>
-                <ul>
-                    <li><a href="#vision-mission">01 · الرؤية والرسالة</a></li>
-                    <li><a href="#goals">02 · الأهداف الاستراتيجية</a></li>
-                    <li><a href="#aspirations-values">03 · التطلعات والقيم</a></li>
-                    <li><a href="#domains">04 · مداراتنا</a></li>
-                    <li><a href="#why-madar">05 · لماذا مَدار؟</a></li>
+        <main class="pillars-grid">
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-eye"></i></div>
+                    <h2 class="pillar-title">1. الرؤية | The Vision</h2>
+                </div>
+                <span class="pillar-subtitle">Beyond the Horizon – استشراف الأفق</span>
+                <p class="pillar-text">
+                    أن نكون الكيان المُلهِم الذي يعيد تعريف التميّز المهني، ويؤسس لمفهوم متكامل يجمع بين التمكين المعرفي والتقني والاتزان الإنساني؛ لنصبح وجهةً رائدة لكل طموح يدرك أن بلوغ القمة لا ينبغي أن يكون على حساب سكينة الروح وجودة الحياة.
+                </p>
+            </section>
+
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-compass"></i></div>
+                    <h2 class="pillar-title">2. الرسالة | The Mission</h2>
+                </div>
+                <span class="pillar-subtitle">The Essence of Motion – جوهر الحراك</span>
+                <p class="pillar-text">
+                    حياكة حلول استشارية ومعرفية متكاملة، تمزج دقة الأنظمة وشفافية المعلومات بمرونة الفكر وذكاء التواصل؛ لتحرير الطاقات الكامنة، وتحويل التشتت إلى تركيز، والمعرفة إلى مهارة، والجهد إلى إنجاز ذي مسار واضح وأثر مستدام.
+                </p>
+            </section>
+
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h2 class="pillar-title">3. الأهداف | The Goals</h2>
+                </div>
+                <span class="pillar-subtitle">The Pillars of Progress – ثوابت الانطلاق</span>
+                <ul class="goals-list">
+                    <li><strong>تجسير الفجوة:</strong> مواءمة الطموح المهني مع الاتزان الشخصي، عبر برامج وحلول نوعية.</li>
+                    <li><strong>تأصيل الوعي:</strong> تعزيز الثقافة المالية والمهنية والإدارية، وتمكين الأفراد من أدوات التطوير وصناعة القرار.</li>
+                    <li><strong>تمكين القدرات:</strong> تحويل المعارف والخبرات إلى مهارات عملية تواكب متطلبات العصر.</li>
+                    <li><strong>صناعة الأثر:</strong> بناء مجتمع معرفي ومهني فاعل، يقود أعماله بعقل متمكن ورؤية متزنة.</li>
                 </ul>
-            </aside>
+            </section>
 
-            <main class="editorial-main">
-                <div id="vision-mission" class="two-col-grid">
-                    <section class="corp-section">
-                        <div class="section-head">
-                            <div class="section-title-group">
-                                <div class="section-badge"><i class="fa-solid fa-eye"></i></div>
-                                <h2 class="section-title">1. الرؤية | The Vision</h2>
-                            </div>
-                        </div>
-                        <span class="section-tag" style="display:inline-block;margin-bottom:12px;">Beyond the Horizon – استشراف الأفق</span>
-                        <p class="body-copy">
-                            أن نكون الكيان المُلهِم الذي يعيد تعريف التميّز المهني، ويؤسس لمفهوم متكامل يجمع بين التمكين المعرفي والتقني والاتزان الإنساني؛ لنصبح وجهةً رائدة لكل طموح يدرك أن بلوغ القمة لا ينبغي أن يكون على حساب سكينة الروح وجودة الحياة.
-                        </p>
-                    </section>
-
-                    <section class="corp-section">
-                        <div class="section-head">
-                            <div class="section-title-group">
-                                <div class="section-badge"><i class="fa-solid fa-compass"></i></div>
-                                <h2 class="section-title">2. الرسالة | The Mission</h2>
-                            </div>
-                        </div>
-                        <span class="section-tag" style="display:inline-block;margin-bottom:12px;">The Essence of Motion – جوهر الحراك</span>
-                        <p class="body-copy">
-                            حياكة حلول استشارية ومعرفية متكاملة، تمزج دقة الأنظمة وشفافية المعلومات بمرونة الفكر وذكاء التواصل؛ لتحرير الطاقات الكامنة، وتحويل التشتت إلى تركيز، والمعرفة إلى مهارة، والجهد إلى إنجاز ذي مسار واضح وأثر مستدام.
-                        </p>
-                    </section>
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-sparkles"></i></div>
+                    <h2 class="pillar-title">4. التطلعات | The Aspirations</h2>
                 </div>
+                <span class="pillar-subtitle">Beyond the Limits – ما وراء المدى</span>
+                <p class="pillar-text">
+                    نتطلع إلى تجاوز حدود المنصات التقليدية، والإسهام في ترسيخ ثقافة مهنية جديدة، تتكامل فيها جودة الأداء مع جودة الحياة، وتصبح فيها المعرفة رافعةً للتمكين، والابتكار بوابةً للتطور.
+                </p>
+                <p class="pillar-text">
+                    ونطمح أن يكون كل من ينطلق من مَدار أكثر قدرةً على صناعة الفرق في مجاله؛ يحمل قوة العلم، ونضج التجربة، واتزان الرؤية.
+                </p>
+            </section>
 
-                <section id="goals" class="corp-section">
-                    <div class="section-head">
-                        <div class="section-title-group">
-                            <div class="section-badge"><i class="fa-solid fa-bullseye"></i></div>
-                            <h2 class="section-title">3. الأهداف | The Goals</h2>
-                        </div>
-                        <span class="section-tag">The Pillars of Progress – ثوابت الانطلاق</span>
-                    </div>
-                    <div class="goals-matrix">
-                        <article class="goal-tile">
-                            <div class="goal-index">01</div>
-                            <h3>تجسير الفجوة</h3>
-                            <p>مواءمة الطموح المهني مع الاتزان الشخصي، عبر برامج وحلول نوعية.</p>
-                        </article>
-                        <article class="goal-tile">
-                            <div class="goal-index">02</div>
-                            <h3>تأصيل الوعي</h3>
-                            <p>تعزيز الثقافة المالية والمهنية والإدارية، وتمكين الأفراد من أدوات التطوير وصناعة القرار.</p>
-                        </article>
-                        <article class="goal-tile">
-                            <div class="goal-index">03</div>
-                            <h3>تمكين القدرات</h3>
-                            <p>تحويل المعارف والخبرات إلى مهارات عملية تواكب متطلبات العصر.</p>
-                        </article>
-                        <article class="goal-tile">
-                            <div class="goal-index">04</div>
-                            <h3>صناعة الأثر</h3>
-                            <p>بناء مجتمع معرفي ومهني فاعل، يقود أعماله بعقل متمكن ورؤية متزنة.</p>
-                        </article>
-                    </div>
-                </section>
-
-                <div id="aspirations-values" class="two-col-grid">
-                    <section class="corp-section">
-                        <div class="section-head">
-                            <div class="section-title-group">
-                                <div class="section-badge"><i class="fa-solid fa-sparkles"></i></div>
-                                <h2 class="section-title">4. التطلعات | The Aspirations</h2>
-                            </div>
-                        </div>
-                        <span class="section-tag" style="display:inline-block;margin-bottom:12px;">Beyond the Limits – ما وراء المدى</span>
-                        <p class="body-copy">
-                            نتطلع إلى تجاوز حدود المنصات التقليدية، والإسهام في ترسيخ ثقافة مهنية جديدة، تتكامل فيها جودة الأداء مع جودة الحياة، وتصبح فيها المعرفة رافعةً للتمكين، والابتكار بوابةً للتطور.
-                        </p>
-                        <p class="body-copy">
-                            ونطمح أن يكون كل من ينطلق من مَدار أكثر قدرةً على صناعة الفرق في مجاله؛ يحمل قوة العلم، ونضج التجربة، واتزان الرؤية.
-                        </p>
-                    </section>
-
-                    <section class="corp-section">
-                        <div class="section-head">
-                            <div class="section-title-group">
-                                <div class="section-badge"><i class="fa-solid fa-gem"></i></div>
-                                <h2 class="section-title">5. قيمنا | Our Values</h2>
-                            </div>
-                        </div>
-                        <span class="section-tag" style="display:inline-block;margin-bottom:12px;">The Essence of Excellence – أصالة المبادئ</span>
-                        <p class="body-copy">
-                            نؤمن أن جودة الأثر تبدأ من أصالة القيم؛ لذلك نجعل الرقي في التعامل، والشفافية في العمل، والإتقان في الأداء، والابتكار في الحلول، والتوازن في الرؤية، مبادئ راسخة تقود مسيرتنا وتصوغ علاقتنا بشركائنا ومستفيدينا.
-                        </p>
-                        <p class="body-copy">
-                            فالقيمة عندنا ليست شعاراً يُرفع، بل ممارسة تُترجم إلى ثقة، وأثر يُبنى عليه.
-                        </p>
-                    </section>
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h2 class="pillar-title">5. قيمنا | Our Values</h2>
                 </div>
+                <span class="pillar-subtitle">The Essence of Excellence – أصالة المبادئ</span>
+                <p class="pillar-text">
+                    نؤمن أن جودة الأثر تبدأ من أصالة القيم؛ لذلك نجعل الرقي في التعامل، والشفافية في العمل، والإتقان في الأداء، والابتكار في الحلول، والتوازن في الرؤية، مبادئ راسخة تقود مسيرتنا وتصوغ علاقتنا بشركائنا ومستفيدينا.
+                </p>
+                <p class="pillar-text">
+                    فالقيمة عندنا ليست شعاراً يُرفع، بل ممارسة تُترجم إلى ثقة، وأثر يُبنى عليه.
+                </p>
+            </section>
 
-                <section id="domains" class="corp-section">
-                    <div class="section-head">
-                        <div class="section-title-group">
-                            <div class="section-badge"><i class="fa-solid fa-layer-group"></i></div>
-                            <h2 class="section-title">6. مداراتنا | Our Domains</h2>
-                        </div>
-                        <span class="section-tag">Diversity in Motion – تنوّع يتكامل</span>
-                    </div>
-                    <div class="domains-strip" aria-label="المجالات المتكاملة">
-                        <span class="domain-chip"><i class="fa-solid fa-scale-balanced"></i> القانونية</span>
-                        <span class="domain-chip"><i class="fa-solid fa-briefcase"></i> الاستشارية</span>
-                        <span class="domain-chip"><i class="fa-solid fa-graduation-cap"></i> التعليمية</span>
-                        <span class="domain-chip"><i class="fa-solid fa-microchip"></i> التقنية</span>
-                        <span class="domain-chip"><i class="fa-solid fa-rocket"></i> ريادة الأعمال</span>
-                    </div>
-                    <p class="body-copy">
-                        تتعدد مدارات مَدار، وتتوحد وجهتها؛ إذ تتكامل فيها المجالات القانونية والاستشارية والتعليمية والتقنية وريادة الأعمال، ضمن منظومة تخصصية تجمع تنوع الخبرات ووحدة الغاية.
-                    </p>
-                    <p class="body-copy">
-                        لكل مدار اختصاصه، ولكل خدمة أثرها، وجميعها تلتقي عند هدف واحد: تقديم قيمة نوعية، وصناعة فرص أوسع، وتمكين الإنسان والمؤسسة من بلوغ غاياتهما بثقة وكفاءة.
-                    </p>
-                </section>
+            <section class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h2 class="pillar-title">6. مداراتنا | Our Domains</h2>
+                </div>
+                <span class="pillar-subtitle">Diversity in Motion – تنوّع يتكامل</span>
+                <p class="pillar-text">
+                    تتعدد مدارات مَدار، وتتوحد وجهتها؛ إذ تتكامل فيها المجالات القانونية والاستشارية والتعليمية والتقنية وريادة الأعمال، ضمن منظومة تخصصية تجمع تنوع الخبرات ووحدة الغاية.
+                </p>
+                <p class="pillar-text">
+                    لكل مدار اختصاصه، ولكل خدمة أثرها، وجميعها تلتقي عند هدف واحد: تقديم قيمة نوعية، وصناعة فرص أوسع، وتمكين الإنسان والمؤسسة من بلوغ غاياتهما بثقة وكفاءة.
+                </p>
+            </section>
 
-                <section id="why-madar" class="corp-section executive-closing">
-                    <div class="section-head">
-                        <div class="section-title-group">
-                            <div class="section-badge"><i class="fa-solid fa-route"></i></div>
-                            <h2 class="section-title">7. لماذا مَدار؟ | Why MADAR?</h2>
-                        </div>
-                        <span class="section-tag">The Difference That Matters – قيمة تصنع الفرق</span>
-                    </div>
-                    <p class="body-copy">
-                        لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، تتكامل الخبرات وتتعدد التخصصات تحت مظلة واحدة؛ لنقرّب المعرفة، ونفتح آفاق الفرص، ونحوّل الأفكار إلى خطوات، والطموحات إلى نتائج ملموسة.
-                    </p>
-                    <p class="closing-motto">مَدار… ليستقيم المسار.</p>
-                </section>
-            </main>
-        </div>
+            <section class="pillar-card featured">
+                <div class="pillar-top">
+                    <div class="pillar-icon"><i class="fa-solid fa-route"></i></div>
+                    <h2 class="pillar-title">7. لماذا مَدار؟ | Why MADAR?</h2>
+                </div>
+                <span class="pillar-subtitle">The Difference That Matters – قيمة تصنع الفرق</span>
+                <p class="pillar-text">
+                    لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، تتكامل الخبرات وتتعدد التخصصات تحت مظلة واحدة؛ لنقرّب المعرفة، ونفتح آفاق الفرص، ونحوّل الأفكار إلى خطوات، والطموحات إلى نتائج ملموسة.
+                </p>
+                <p class="tagline-highlight">مَدار… ليستقيم المسار.</p>
+            </section>
+        </main>
 
         <div class="actions-bar">
             <a href="index.html" class="btn-gold">
