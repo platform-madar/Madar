@@ -80,14 +80,23 @@
             font-size: 0.98rem;
             line-height: 1.8;
         }
+
+        /* منطقة زر الطلب والأيقونات الأربع */
+        .order-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
         .service-btn {
-            align-self: flex-start;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 10px 18px;
             border-radius: 10px;
-            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
             font-weight: 700;
             font-size: 0.95rem;
             color: #061321;
@@ -98,6 +107,51 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
         }
+
+        .social-options {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(6, 19, 33, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 12px;
+            animation: fadePop 0.22s ease forwards;
+        }
+        .social-options.show {
+            display: inline-flex;
+        }
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.06);
+        }
+        .social-icon.wa { background: #25D366; }
+        .social-icon.fb { background: #1877F2; }
+        .social-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-icon.tg { background: #229ED9; }
+
+        @keyframes fadePop {
+            from {
+                opacity: 0;
+                transform: translateY(-6px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .actions-bar {
             display: flex;
             flex-wrap: wrap;
@@ -125,9 +179,12 @@
                         </div>
                         <p style="margin-top: 14px;">تنظيم القيود اليومية، تسوية الحسابات، وإعداد القوائم المالية الدورية للشركات والمؤسسات والمدارس.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=accounting">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="إمساك الدفاتر والمحاسبة المالية"></div>
+                    </div>
                 </article>
 
                 <article class="service-item">
@@ -138,9 +195,12 @@
                         </div>
                         <p style="margin-top: 14px;">بناء شجرة الحسابات، ضبط الصلاحيات، ومراجعة الأرصدة الافتتاحية وتدريب الكادر على الاستخدام العملي.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=erp">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="تأسيس وتهيئة الأنظمة المحاسبية"></div>
+                    </div>
                 </article>
 
                 <article class="service-item">
@@ -151,9 +211,12 @@
                         </div>
                         <p style="margin-top: 14px;">تحليل التكاليف والهوامش، متابعة التدفقات النقدية، ودعم القرارات التوسعية والميزانيات التقديرية.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=advisory">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="الاستشارات المالية والتدقيق"></div>
+                    </div>
                 </article>
 
                 <article class="service-item">
@@ -164,9 +227,12 @@
                         </div>
                         <p style="margin-top: 14px;">تقييم جاهزية الشبكات الداخلية، تأمين نقاط الوصول، وتقديم توصيات عملية لحماية البيانات والأنظمة.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=security">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="الأمن السيبراني والشبكات"></div>
+                    </div>
                 </article>
 
                 <article class="service-item">
@@ -177,9 +243,12 @@
                         </div>
                         <p style="margin-top: 14px;">بناء واجهات ويب تعريفية متجاوبة وهويات بصرية تعكس طابع نشاطك التجاري بوضوح واحتراف.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=web">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="تصميم المواقع والهويات الرقمية"></div>
+                    </div>
                 </article>
 
                 <article class="service-item">
@@ -190,9 +259,12 @@
                         </div>
                         <p style="margin-top: 14px;">مراجعة دورية للتقارير، معالجة الفروقات، ومرافقة فنية تساعدك على الحفاظ على استقرار العمل.</p>
                     </div>
-                    <a class="service-btn" href="contact.html?service=support">
-                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
-                    </a>
+                    <div class="order-box">
+                        <button type="button" class="service-btn" onclick="toggleSocial(this)">
+                            <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                        </button>
+                        <div class="social-options" data-service="الدعم والمتابعة المستمرة"></div>
+                    </div>
                 </article>
             </div>
 
@@ -206,5 +278,56 @@
             </div>
         </main>
     </div>
+
+    <script>
+        const SOCIAL_LINKS = {
+            whatsapp: "967770484375",
+            facebook: "https://www.facebook.com/share/1DuKws4i2v/",
+            instagram: "https://www.instagram.com/ahmdalsalmy100?evlk=MWM1ankyaWoxajk2dw==",
+            telegram: "https://t.me/PLATFOR_MADAR"
+        };
+
+        document.querySelectorAll('.social-options').forEach(box => {
+            const serviceName = box.getAttribute('data-service');
+            const waText = encodeURIComponent(`مرحباً، أرغب في طلب خدمة: ${serviceName}`);
+            const waUrl = `https://wa.me/${SOCIAL_LINKS.whatsapp}?text=${waText}`;
+
+            box.innerHTML = `
+                <a class="social-icon wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" title="واتساب" aria-label="واتساب">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a class="social-icon fb" href="${SOCIAL_LINKS.facebook}" target="_blank" rel="noopener noreferrer" title="فيسبوك" aria-label="فيسبوك">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a class="social-icon ig" href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer" title="إنستجرام" aria-label="إنستجرام">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a class="social-icon tg" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener noreferrer" title="تلجرام" aria-label="تلجرام">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            `;
+        });
+
+        function toggleSocial(button) {
+            const currentBox = button.nextElementSibling;
+            const isOpen = currentBox.classList.contains('show');
+
+            document.querySelectorAll('.social-options.show').forEach(openBox => {
+                openBox.classList.remove('show');
+            });
+
+            if (!isOpen) {
+                currentBox.classList.add('show');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.order-box')) {
+                document.querySelectorAll('.social-options.show').forEach(openBox => {
+                    openBox.classList.remove('show');
+                });
+            }
+        });
+    </script>
 </body>
 </html>
