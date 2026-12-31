@@ -108,7 +108,21 @@
 
         .about-header {
             text-align: center;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #f3dc9e;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .about-header h1 {
@@ -119,12 +133,57 @@
             text-shadow: 0 0 22px rgba(230, 198, 119, 0.22);
         }
 
-        .about-header p {
+        .about-header .motto {
+            color: #f3dc9e;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .opening-card {
+            background: linear-gradient(145deg, rgba(20, 42, 66, 0.78), rgba(10, 22, 37, 0.85));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(230, 198, 119, 0.52);
+            border-radius: 20px;
+            padding: 28px 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .opening-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .opening-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #e6c677;
+        }
+
+        .en-tag {
+            direction: ltr;
+            font-size: 0.85rem;
+            font-weight: 600;
             color: #cbd5e1;
-            font-size: 1.05rem;
-            line-height: 1.85;
-            max-width: 680px;
-            margin: 0 auto;
+            background: rgba(6, 19, 33, 0.65);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .opening-lead {
+            color: #f3dc9e;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .pillars-grid {
@@ -145,7 +204,7 @@
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .pillar-card:hover {
@@ -181,15 +240,15 @@
         }
 
         .pillar-title {
-            font-size: 1.22rem;
+            font-size: 1.18rem;
             font-weight: 800;
             color: #e6c677;
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
         .pillar-subtitle {
             display: inline-block;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: #f3dc9e;
             background: rgba(212, 175, 55, 0.1);
@@ -206,13 +265,13 @@
         }
 
         .pillar-text + .pillar-text {
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .tagline-highlight {
             margin-top: 6px;
             color: #e6c677;
-            font-size: 1.08rem;
+            font-size: 1.1rem;
             font-weight: 800;
         }
 
@@ -297,7 +356,8 @@
             .about-header h1 {
                 font-size: 1.85rem;
             }
-            .pillar-card {
+            .pillar-card,
+            .opening-card {
                 padding: 22px 18px;
             }
         }
@@ -319,62 +379,82 @@
 
     <div class="about-wrapper">
         <header class="about-header">
+            <div class="brand-pill"><i class="fa-solid fa-orbit"></i> مَدار | MADAR</div>
             <h1>عن المنصة</h1>
-            <p>إطار فكري ومهني يجمع بين دقة الأنظمة والوعي العملي لصناعة أثر مستدام.</p>
+            <p class="motto">مَدار… ليستقيم المسار.</p>
         </header>
+
+        <section class="opening-card" aria-label="الافتتاحية">
+            <div class="opening-top">
+                <h2 class="opening-title"><i class="fa-solid fa-feather-pointed"></i> الافتتاحية</h2>
+                <span class="en-tag">The Opening · Where Ambition Finds Balance</span>
+            </div>
+            <p class="opening-lead">حيث تلتقي استقامة الأرقام بتموّجات الروح.</p>
+            <p class="pillar-text">
+                في عالمٍ لا يكفّ عن الدوران، حيث تطغى جلبة الأرقام على همس الذات، وتضطرب بوصلة التوازن بين صعود السلالم المهنية وسكينة الروح؛ بزغت مَدار.
+            </p>
+            <p class="pillar-text">
+                نحن لا نمنحك خارطة طريق فحسب، بل نعيد صياغة علاقتك بالنجاح؛ ليغدو إنجازاً لا يستنزفك، وطموحاً لا يفقدك اتزانك، ومساراً تصنعه بوعي، وتمضي فيه بثقة واستدامة.
+            </p>
+        </section>
 
         <main class="pillars-grid">
             <section class="pillar-card">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-eye"></i></div>
-                    <h2 class="pillar-title">1. الرؤية (The Vision)</h2>
+                    <h2 class="pillar-title">1. الرؤية | The Vision</h2>
                 </div>
-                <span class="pillar-subtitle">استشراف الأفق</span>
+                <span class="pillar-subtitle">Beyond the Horizon – استشراف الأفق</span>
                 <p class="pillar-text">
-                    رؤيتنا أن نكون الكِيان الـمُلهم الذي يعيد تعريف السيادة المهنية؛ لتصبح مزيجاً متناغماً بين التمكين التقني والسكينة النفسية. نصبو لأن نكون المرجع الأول لكل قائدٍ يدرك أن بلوغ القمة لا يعني حتمية السقوط من حسابات الروح.
+                    أن نكون الكيان المُلهِم الذي يعيد تعريف التميّز المهني، ويؤسس لمفهوم متكامل يجمع بين التمكين المعرفي والتقني والاتزان الإنساني؛ لنصبح وجهةً رائدة لكل طموح يدرك أن بلوغ القمة لا ينبغي أن يكون على حساب سكينة الروح وجودة الحياة.
                 </p>
             </section>
 
             <section class="pillar-card">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-compass"></i></div>
-                    <h2 class="pillar-title">2. الرسالة (The Mission)</h2>
+                    <h2 class="pillar-title">2. الرسالة | The Mission</h2>
                 </div>
-                <span class="pillar-subtitle">جوهر الحراك</span>
+                <span class="pillar-subtitle">The Essence of Motion – جوهر الحراك</span>
                 <p class="pillar-text">
-                    رسالتنا هي حياكة حلول استشارية ومعرفية، تمزج صرامة الأنظمة المحاسبية وشفافية المعلومات، بمرونة التحليل النفسي وذكاء التواصل. نحن هنا لنحرر الطاقات الكامنة، ونحول التشتت إلى تركيز، والجهد العشوائي إلى نجاحٍ ذي مَدار معلوم.
+                    حياكة حلول استشارية ومعرفية متكاملة، تمزج دقة الأنظمة وشفافية المعلومات بمرونة الفكر وذكاء التواصل؛ لتحرير الطاقات الكامنة، وتحويل التشتت إلى تركيز، والمعرفة إلى مهارة، والجهد إلى إنجاز ذي مسار واضح وأثر مستدام.
                 </p>
             </section>
 
             <section class="pillar-card">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-bullseye"></i></div>
-                    <h2 class="pillar-title">3. الأهداف (The Goals)</h2>
+                    <h2 class="pillar-title">3. الأهداف | The Goals</h2>
                 </div>
-                <span class="pillar-subtitle">ثوابت المدار</span>
+                <span class="pillar-subtitle">The Pillars of Progress – ثوابت الانطلاق</span>
                 <ul class="goals-list">
-                    <li><strong>تجسير الفجوة:</strong> ردم الهوة بين الطموح الوظيفي والاستقرار الداخلي عبر برامج نوعية.</li>
-                    <li><strong>تأصيل الوعي المالي والمهني:</strong> تمكين الأفراد من أدوات الإدارة الذاتية والمهنية بلغة الحداثة وبصيرة الحكمة.</li>
-                    <li><strong>صناعة الأثر:</strong> بناء مجتمع نخبوي من المبدعين الذين يقودون أعمالهم بـ «قلبٍ مطمئن وعقلٍ متمكن».</li>
+                    <li><strong>تجسير الفجوة:</strong> مواءمة الطموح المهني مع الاتزان الشخصي، عبر برامج وحلول نوعية.</li>
+                    <li><strong>تأصيل الوعي:</strong> تعزيز الثقافة المالية والمهنية والإدارية، وتمكين الأفراد من أدوات التطوير وصناعة القرار.</li>
+                    <li><strong>تمكين القدرات:</strong> تحويل المعارف والخبرات إلى مهارات عملية تواكب متطلبات العصر.</li>
+                    <li><strong>صناعة الأثر:</strong> بناء مجتمع معرفي ومهني فاعل، يقود أعماله بعقل متمكن ورؤية متزنة.</li>
                 </ul>
             </section>
 
             <section class="pillar-card">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-sparkles"></i></div>
-                    <h2 class="pillar-title">4. التطلعات (The Aspirations)</h2>
+                    <h2 class="pillar-title">4. التطلعات | The Aspirations</h2>
                 </div>
-                <span class="pillar-subtitle">ما وراء المدى</span>
+                <span class="pillar-subtitle">Beyond the Limits – ما وراء المدى</span>
                 <p class="pillar-text">
-                    تطلعاتنا تتجاوز حدود المنصات التقليدية؛ نحن نطمح لغرس ثقافة مهنية جديدة، تكون فيها «الجودة النفسية» هي المعيار الأول لنجاح المؤسسات والأفراد. نتطلع لأن يكون كل خريج من «مدار» بصمةً فارقة في مجاله، يحمل في يمينه قوة العلم، وفي قلبه اتزان الفكرة.
+                    نتطلع إلى تجاوز حدود المنصات التقليدية، والإسهام في ترسيخ ثقافة مهنية جديدة، تتكامل فيها جودة الأداء مع جودة الحياة، وتصبح فيها المعرفة رافعةً للتمكين، والابتكار بوابةً للتطور.
+                </p>
+                <p class="pillar-text">
+                    ونطمح أن يكون كل من ينطلق من مَدار أكثر قدرةً على صناعة الفرق في مجاله؛ يحمل قوة العلم، ونضج التجربة، واتزان الرؤية.
                 </p>
             </section>
 
             <section class="pillar-card">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-gem"></i></div>
-                    <h2 class="pillar-title">5. قيمنا</h2>
+                    <h2 class="pillar-title">5. قيمنا | Our Values</h2>
                 </div>
+                <span class="pillar-subtitle">The Essence of Excellence – أصالة المبادئ</span>
                 <p class="pillar-text">
                     نؤمن أن جودة الأثر تبدأ من أصالة القيم؛ لذلك نجعل الرقي في التعامل، والشفافية في العمل، والإتقان في الأداء، والابتكار في الحلول، والتوازن في الرؤية، مبادئ راسخة تقود مسيرتنا وتصوغ علاقتنا بشركائنا ومستفيدينا.
                 </p>
@@ -385,11 +465,12 @@
 
             <section class="pillar-card">
                 <div class="pillar-top">
-                    <div class="pillar-icon"><i class="fa-solid fa-orbit"></i></div>
-                    <h2 class="pillar-title">6. مداراتنا</h2>
+                    <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h2 class="pillar-title">6. مداراتنا | Our Domains</h2>
                 </div>
+                <span class="pillar-subtitle">Diversity in Motion – تنوّع يتكامل</span>
                 <p class="pillar-text">
-                    متعددة، وتتوحد وجهتها؛ إذ تتكامل فيها المجالات القانونية والاستشارية والتعليمية والتقنية وريادة الأعمال، ضمن منظومة تخصصية تجمع تنوع الخبرات ووحدة الغاية.
+                    تتعدد مدارات مَدار، وتتوحد وجهتها؛ إذ تتكامل فيها المجالات القانونية والاستشارية والتعليمية والتقنية وريادة الأعمال، ضمن منظومة تخصصية تجمع تنوع الخبرات ووحدة الغاية.
                 </p>
                 <p class="pillar-text">
                     لكل مدار اختصاصه، ولكل خدمة أثرها، وجميعها تلتقي عند هدف واحد: تقديم قيمة نوعية، وصناعة فرص أوسع، وتمكين الإنسان والمؤسسة من بلوغ غاياتهما بثقة وكفاءة.
@@ -399,10 +480,11 @@
             <section class="pillar-card featured">
                 <div class="pillar-top">
                     <div class="pillar-icon"><i class="fa-solid fa-route"></i></div>
-                    <h2 class="pillar-title">7. لماذا مَدار؟</h2>
+                    <h2 class="pillar-title">7. لماذا مَدار؟ | Why MADAR?</h2>
                 </div>
+                <span class="pillar-subtitle">The Difference That Matters – قيمة تصنع الفرق</span>
                 <p class="pillar-text">
-                    لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، نجمع الخبرات تحت مظلة واحدة، ونقدم خدمات متكاملة عبر مدارات متخصصة، لنقرّب لك المعرفة، ونمنح أفكارك مساحة للنمو، ونساعدك على تحويل طموحاتك إلى خطوات واضحة ونتائج ملموسة.
+                    لأننا نؤمن أن لكل طموح مساراً يستحق أن يُبنى على معرفة، ولكل تحدٍّ حلاً يبدأ من فهمه. في مَدار، تتكامل الخبرات وتتعدد التخصصات تحت مظلة واحدة؛ لنقرّب المعرفة، ونفتح آفاق الفرص، ونحوّل الأفكار إلى خطوات، والطموحات إلى نتائج ملموسة.
                 </p>
                 <p class="tagline-highlight">مَدار… ليستقيم المسار.</p>
             </section>
