@@ -3,24 +3,452 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عن المنصة | مَدار</title>
+    <title>تواصل معنا | منصة مدار — MADAR</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #061321;
+            background-image: 
+                radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(15, 32, 50, 0.95) 0%, #061321 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية الخطوط المدارية والنجوم الخفيفة */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* الهيدر والشعار */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-img {
+            max-height: 70px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e6c677;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-text span {
+            color: #ffffff;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e6c677;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(230, 198, 119, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        /* البطاقة الزجاجية */
+        .contact-card {
+            background: rgba(15, 32, 50, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 24px 22px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(10, 22, 37, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #ffffff;
+            font-size: 0.92rem;
+            outline: none;
+            transition: all 0.25s ease;
+            text-align: right;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        .form-control:focus {
+            border-color: #e6c677;
+            box-shadow: 0 0 12px rgba(230, 198, 119, 0.2);
+            background: rgba(10, 22, 37, 0.8);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6c677'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+            background-size: 20px;
+            padding-left: 36px;
+            cursor: pointer;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        /* زر الإرسال */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #b58d22);
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            color: #061321;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* قنوات التواصل المباشر */
+        .social-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .social-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .social-card {
+            background: rgba(15, 32, 50, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px;
+            padding: 12px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            transform: translateY(-4px);
+            border-color: #e6c677;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+            background: rgba(20, 42, 66, 0.7);
+        }
+
+        .social-icon-wrapper {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        /* ألوان الأيقونات المتوافقة مع التصميم */
+        .social-card.wa .social-icon-wrapper { background: rgba(37, 211, 102, 0.2); border: 1px solid rgba(37, 211, 102, 0.5); color: #25D366; }
+        .social-card.fb .social-icon-wrapper { background: rgba(24, 119, 242, 0.2); border: 1px solid rgba(24, 119, 242, 0.5); color: #1877F2; }
+        .social-card.ig .social-icon-wrapper { background: rgba(225, 48, 108, 0.2); border: 1px solid rgba(225, 48, 108, 0.5); color: #E1306C; }
+        .social-card.tg .social-icon-wrapper { background: rgba(34, 158, 217, 0.2); border: 1px solid rgba(34, 158, 217, 0.5); color: #229ED9; }
+
+        .social-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .social-sub {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            direction: ltr;
+        }
+
+        /* زر العودة */
+        .back-btn-wrapper {
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 10px;
+            background: rgba(15, 32, 50, 0.4);
+            color: #e6c677;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #e6c677;
+            transform: scale(1.02);
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 400px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .main-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="wrapper">
-        <div class="page-container">
-            <div class="page-card">
-                <h1><i class="fa-regular fa-compass"></i> عن المنصة</h1>
-                <p>
-                    منصة <strong>مَدار | MADAR</strong> هي منصة إلكترونية متكاملة تسعى تحت شعار "ليستَقيم المَسار" إلى قيادة التحول الرقمي وتقديم حلول ذكية ومبتكرة تساعد الأفراد والجهات على تحقيق أهدافهم بدقة وكفاءة.
-                </p>
-                <p>يمكنك إضافة المزيد من التفاصيل عن رؤيتك ورسالتك وأهدافك هنا.</p>
-                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</a>
+    <div class="container">
+        <!-- الهيدر والشعار -->
+        <header class="header">
+            <div class="logo-area">
+                <img src="logo.png" alt="منصة مدار" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-text">منصة مدار — <span>MADAR</span></div>
             </div>
+            <h1 class="main-title">تواصل معنا</h1>
+            <p class="subtitle">يسعدنا تواصلكم للإجابة على استفساراتكم وتلبية احتياجاتكم</p>
+        </header>
+
+        <!-- بطاقة النموذج الزجاجية -->
+        <main class="contact-card">
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="أدخل اسمك الكريم" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">رقم الهاتف أو البريد الإلكتروني</label>
+                    <input type="text" id="contactInfo" class="form-control" placeholder="00967... / email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceType">الخدمة المطلوبة</label>
+                    <select id="serviceType" class="form-control" required>
+                        <option value="إمساك الدفاتر والمحاسبة المالية">إمساك الدفاتر والمحاسبة المالية</option>
+                        <option value="تأسيس وتهيئة الأنظمة المحاسبية">تأسيس وتهيئة الأنظمة المحاسبية</option>
+                        <option value="الاستشارات المالية والتدقيق">الاستشارات المالية والتدقيق</option>
+                        <option value="الأمن السيبراني والشبكات">الأمن السيبراني والشبكات</option>
+                        <option value="تصميم المواقع والهويات الرقمية">تصميم المواقع والهويات الرقمية</option>
+                        <option value="الدعم والمتابعة المستمرة">الدعم والمتابعة المستمرة</option>
+                        <option value="استفسار عام / أخرى">استفسار عام / أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageDetails">تفاصيل الرسالة</label>
+                    <textarea id="messageDetails" class="form-control" placeholder="اكتب استفسارك أو تفاصيل طلبك هنا..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    إرسال الطلب
+                </button>
+            </form>
+        </main>
+
+        <!-- قنوات التواصل المباشر -->
+        <section class="social-section">
+            <h2 class="social-title">قنوات التواصل المباشر</h2>
+            <div class="social-grid">
+                <!-- واتساب -->
+                <a href="https://wa.me/967770484375" target="_blank" rel="noopener noreferrer" class="social-card wa">
+                    <div class="social-icon-wrapper">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <span class="social-name">واتساب</span>
+                    <span class="social-sub">7770484375</span>
+                </a>
+
+                <!-- فيسبوك -->
+                <a href="https://www.facebook.com/share/1DuKws4i2v/" target="_blank" rel="noopener noreferrer" class="social-card fb">
+                    <div class="social-icon-wrapper">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <span class="social-name">فيسبوك</span>
+                    <span class="social-sub">مدار</span>
+                </a>
+
+                <!-- إنستجرام -->
+                <a href="https://www.instagram.com/ahmdalsalmy100?evlk=MWM1ankyaWoxajk2dw==" target="_blank" rel="noopener noreferrer" class="social-card ig">
+                    <div class="social-icon-wrapper">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <span class="social-name">إنستجرام</span>
+                    <span class="social-sub">ahmdalsalmy100</span>
+                </a>
+
+                <!-- تلجرام -->
+                <a href="https://t.me/PLATFOR_MADAR" target="_blank" rel="noopener noreferrer" class="social-card tg">
+                    <div class="social-icon-wrapper">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <span class="social-name">تلجرام</span>
+                    <span class="social-sub">PLATFOR_MADAR</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- العودة للرئيسية -->
+        <div class="back-btn-wrapper">
+            <a href="index.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i> العودة للرئيسية
+            </a>
         </div>
     </div>
 
+    <script>
+        // دالة التقاط وإرسال الطلب عبر واتساب عند الضغط على "إرسال الطلب"
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const contact = document.getElementById('contactInfo').value;
+            const service = document.getElementById('serviceType').value;
+            const details = document.getElementById('messageDetails').value;
+            
+            const whatsappText = encodeURIComponent(
+                `📌 *طلب تواصل جديد - منصة مدار*\n\n` +
+                `👤 *الاسم:* ${name}\n` +
+                `📞 *التواصل:* ${contact}\n` +
+                `💼 *الخدمة:* ${service}\n` +
+                `📝 *التفاصيل:* ${details}`
+            );
+            
+            const whatsappUrl = `https://wa.me/967770484375?text=${whatsappText}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // قراءة الخدمة المختارة من رابط الصفحة (إذا جاء من صفحة الخدمات)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceParam = urlParams.get('service');
+            
+            if (serviceParam) {
+                const selectElement = document.getElementById('serviceType');
+                
+                const mapping = {
+                    'accounting': 'إمساك الدفاتر والمحاسبة المالية',
+                    'erp': 'تأسيس وتهيئة الأنظمة المحاسبية',
+                    'advisory': 'الاستشارات المالية والتدقيق',
+                    'security': 'الأمن السيبراني والشبكات',
+                    'web': 'تصميم المواقع والهويات الرقمية',
+                    'support': 'الدعم والمتابعة المستمرة'
+                };
+                
+                if (mapping[serviceParam]) {
+                    selectElement.value = mapping[serviceParam];
+                }
+            }
+        });
+    </script>
 </body>
 </html>
