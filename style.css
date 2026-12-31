@@ -132,31 +132,84 @@ body::before {
     margin: 0 auto;
 }
 
-/* شبكة الأزرار / البطاقات الثلاث */
+/* الأزرار / البطاقات الثلاث: عمود واحد في الوسط */
 .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .glass-card {
+    width: 100%;
     background: rgba(15, 32, 50, 0.45);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(212, 175, 55, 0.45);
     border-radius: 16px;
-    padding: 28px 24px;
+    padding: 26px 24px;
     text-decoration: none;
     color: #f8fafc;
-    transition: all 0.3s ease;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: forwards;
+}
+
+.cards-grid .glass-card:nth-child(odd) {
+    transform: translateX(90px);
+    animation-name: slideFromRightToCenter;
+}
+
+.cards-grid .glass-card:nth-child(even) {
+    transform: translateX(-90px);
+    animation-name: slideFromLeftToCenter;
+}
+
+.cards-grid .glass-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.cards-grid .glass-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.cards-grid .glass-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes slideFromRightToCenter {
+    from {
+        opacity: 0;
+        transform: translateX(90px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromLeftToCenter {
+    from {
+        opacity: 0;
+        transform: translateX(-90px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .glass-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-6px) !important;
     background: rgba(20, 46, 72, 0.65);
     border-color: #e6c677;
     box-shadow: 0 12px 35px rgba(212, 175, 55, 0.18);
@@ -197,5 +250,94 @@ body::before {
 .page-card {
     background: rgba(15, 32, 50, 0.55);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 175, 55,);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.page-card h1 {
+    color: #e6c677;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    padding-bottom: 15px;
+}
+
+.page-card p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #e2e8f0;
+    margin-bottom: 18px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #d4af37, #b58d22);
+    color: #061321;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+}
+
+/* التجاوب مع الأجهزة اللوحية والجوال */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    .hero-logo img {
+        max-width: 260px;
+    }
+}
+
+@media (max-width: 500px) {
+    .wrapper {
+        padding: 30px 16px 40px;
+    }
+    .brand-title {
+        font-size: 2.3rem;
+        gap: 10px;
+    }
+    .brand-title .en {
+        font-size: 1.9rem;
+    }
+    .tagline {
+        font-size: 1.35rem;
+    }
+    .tagline::before,
+    .tagline::after {
+        width: 30px;
+    }
+    .hero-desc {
+        font-size: 1.05rem;
+    }
+    .glass-card {
+        padding: 22px 18px;
+    }
+    .cards-grid .glass-card:nth-child(odd) {
+        transform: translateX(45px);
+    }
+    .cards-grid .glass-card:nth-child(even) {
+        transform: translateX(-45px);
+    }
+    .page-card {
+        padding: 28px 20px;
+    }
 }
