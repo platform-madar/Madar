@@ -3,22 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خدماتنا | مَدار</title>
+    <title>الخدمات | مدار — MADAR</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .services-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .services-header h1 {
+            color: #e6c677;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .services-header p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+        .service-item {
+            background: rgba(15, 32, 50, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 16px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+            border-color: #e6c677;
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.16);
+        }
+        .service-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e6c677;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+        .service-item h2 {
+            color: #e6c677;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .service-item p {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+        .service-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #061321;
+            background: linear-gradient(135deg, #d4af37, #b58d22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .service-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+        }
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
-
     <div class="wrapper">
-        <div class="page-container">
-            <div class="page-card">
-                <h1><i class="fa-solid fa-gear"></i> خدماتنا</h1>
-                <p>نقدم باقة من الحلول التقنية المتكاملة والخدمات الرقمية المتطورة التي تلبي تطلعاتك وتدعم نمو أعمالك.</p>
-                <p>يمكنك هنا سرد خدماتك الرئيسية وتفاصيل كل خدمة بما يناسب مشروعك.</p>
-                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</a>
+        <main class="page-container" style="max-width: 1050px; margin: 10px auto;">
+            <div class="services-header">
+                <h1><i class="fa-solid fa-compass-drafting"></i> خدمات منصة مدار</h1>
+                <p>حلول متكاملة في المحاسبة، الاستشارات المالية، والأنظمة التقنية لتنظيم أعمالك بدقة ووضوح.</p>
             </div>
-        </div>
-    </div>
 
+            <div class="services-grid">
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-calculator"></i></div>
+                            <h2>إمساك الدفاتر والمحاسبة المالية</h2>
+                        </div>
+                        <p style="margin-top: 14px;">تنظيم القيود اليومية، تسوية الحسابات، وإعداد القوائم المالية الدورية للشركات والمؤسسات والمدارس.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=accounting">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <h2>تأسيس وتهيئة الأنظمة المحاسبية</h2>
+                        </div>
+                        <p style="margin-top: 14px;">بناء شجرة الحسابات، ضبط الصلاحيات، ومراجعة الأرصدة الافتتاحية وتدريب الكادر على الاستخدام العملي.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=erp">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <h2>الاستشارات المالية والتدقيق</h2>
+                        </div>
+                        <p style="margin-top: 14px;">تحليل التكاليف والهوامش، متابعة التدفقات النقدية، ودعم القرارات التوسعية والميزانيات التقديرية.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=advisory">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h2>الأمن السيبراني والشبكات</h2>
+                        </div>
+                        <p style="margin-top: 14px;">تقييم جاهزية الشبكات الداخلية، تأمين نقاط الوصول، وتقديم توصيات عملية لحماية البيانات والأنظمة.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=security">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+                            <h2>تصميم المواقع والهويات الرقمية</h2>
+                        </div>
+                        <p style="margin-top: 14px;">بناء واجهات ويب تعريفية متجاوبة وهويات بصرية تعكس طابع نشاطك التجاري بوضوح واحتراف.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=web">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+
+                <article class="service-item">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+                            <h2>الدعم والمتابعة المستمرة</h2>
+                        </div>
+                        <p style="margin-top: 14px;">مراجعة دورية للتقارير، معالجة الفروقات، ومرافقة فنية تساعدك على الحفاظ على استقرار العمل.</p>
+                    </div>
+                    <a class="service-btn" href="contact.html?service=support">
+                        <i class="fa-solid fa-arrow-left"></i> اطلب الخدمة
+                    </a>
+                </article>
+            </div>
+
+            <div class="actions-bar">
+                <a href="index.html" class="back-btn">
+                    <i class="fa-solid fa-house"></i> العودة للرئيسية
+                </a>
+                <a href="contact.html" class="back-btn" style="background: transparent; color: #e6c677; border: 1px solid rgba(212, 175, 55, 0.55);">
+                    <i class="fa-solid fa-envelope"></i> تواصل معنا مباشرة
+                </a>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
