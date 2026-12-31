@@ -3,24 +3,228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عن المنصة | مَدار</title>
+    <title>عن المنصة | مدار — MADAR</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
 
-    <div class="wrapper">
-        <div class="page-container">
-            <div class="page-card">
-                <h1><i class="fa-regular fa-compass"></i> عن المنصة</h1>
-                <p>
-                    منصة <strong>مَدار | MADAR</strong> هي منصة إلكترونية متكاملة تسعى تحت شعار "ليستَقيم المَسار" إلى قيادة التحول الرقمي وتقديم حلول ذكية ومبتكرة تساعد الأفراد والجهات على تحقيق أهدافهم بدقة وكفاءة.
-                </p>
-                <p>يمكنك إضافة المزيد من التفاصيل عن رؤيتك ورسالتك وأهدافك هنا.</p>
-                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</a>
-            </div>
-        </div>
-    </div>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
 
-</body>
-</html>
+        body {
+            background-color: #061321;
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 20% 85%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 45%, rgba(15, 32, 50, 0.95) 0%, #061321 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 36px 16px 48px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .about-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .logo-img {
+            max-height: 72px;
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.24));
+        }
+
+        .logo-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #e6c677;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-text span {
+            color: #ffffff;
+        }
+
+        .about-header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #e6c677;
+            margin-bottom: 8px;
+            text-shadow: 0 0 22px rgba(230, 198, 119, 0.22);
+        }
+
+        .about-header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+
+        .pillar-card {
+            background: rgba(15, 32, 50, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 18px;
+            padding: 26px 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: #e6c677;
+            box-shadow: 0 16px 34px rgba(212, 175, 55, 0.14);
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .pillar-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e6c677;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .pillar-title {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: #e6c677;
+            line-height: 1.3;
+        }
+
+        .pillar-subtitle {
+            display: inline-block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f3dc9e;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 999px;
+            padding: 3px 12px;
+            align-self: flex-start;
+        }
+
+        .pillar-text {
+            color: #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 1.95;
+        }
+
+        .goals-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .goals-list li {
+            color: #e2e8f0;
+            font-size: 0.96rem;
+            line-height: 1.85;
+            padding-right: 18px;
+            position: relative;
+        }
+
+        .goals-list li::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e6c677;
+            box-shadow: 0 0 8px rgba(230, 198, 119, 0.5);
+        }
+
+        .goals-list strong {
+            color: #e6c677;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-gold,
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b58d22);
+            color: #061321;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+        }
+
+        .btn-outline {
+            background:
